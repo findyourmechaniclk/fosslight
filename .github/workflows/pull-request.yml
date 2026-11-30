@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "pull-request.yml"
+# Estimated savings: ~2 min/run
+#
 # OSS Name : peter-evans-docker-compose-actions-workflow
 # SPDX-License-Identifier: MIT
 
@@ -10,6 +15,10 @@ on:
       - '*'
     paths-ignore:
       - 'lite/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   # TODO: revert back when merging to fosslight/fosslight
   # check-commit-message:
